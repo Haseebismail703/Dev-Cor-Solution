@@ -1,16 +1,81 @@
 <!doctype html>
 <html lang="en">
   <head>
+    <!-- Character Encoding - CRITICAL: Must be first -->
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/public/logo.png" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <!-- Viewport - Mobile Optimization -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="/public/logo.png" />
+    <link rel="apple-touch-icon" href="/public/logo.png" />
+
+    <!-- Preconnect for Performance (LCP Optimization) -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="dns-prefetch" href="https://images.unsplash.com" />
+
+    <!-- Google Fonts - Preload -->
+    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" />
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
-    <title>DevCor Solution</title>
+
+    <!-- SEO Meta Tags - Will be updated by react-helmet-async -->
+    <meta name="description" content="Web Development, Mobile Apps & AI Solutions for Global Businesses. Custom software development, eCommerce, game development. 100+ projects delivered." />
+    <meta name="keywords" content="web development, mobile app development, AI solutions, eCommerce development, game development, API development" />
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+    <meta name="author" content="DevCore Tech Solutions" />
+    <meta name="theme-color" content="#2563eb" />
+
+    <!-- Open Graph Tags -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="DevCore Tech Solutions" />
+    <meta property="og:title" content="Web Development, Mobile Apps & AI Solutions | DevCore Tech Solutions" />
+    <meta property="og:description" content="Custom web development, mobile apps, and AI solutions for global businesses. Award-winning agency with 100+ projects." />
+    <meta property="og:image" content="https://dev-cor-solution.vercel.app/public/logo.png" />
+    <meta property="og:url" content="https://dev-cor-solution.vercel.app/" />
+
+    <!-- Twitter Card Tags -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:site" content="@devcor.solutions" />
+    <meta name="twitter:title" content="DevCore Tech Solutions" />
+    <meta name="twitter:description" content="Web Development, Mobile Apps & AI Solutions" />
+    <meta name="twitter:image" content="https://dev-cor-solution.vercel.app/public/logo.png" />
+
+    <!-- Canonical Link -->
+    <link rel="canonical" href="https://dev-cor-solution.vercel.app/" />
+
+    <!-- Alternate Language Links (for i18n) -->
+    <link rel="alternate" hreflang="en-US" href="https://dev-cor-solution.vercel.app/" />
+    <link rel="alternate" hreflang="x-default" href="https://dev-cor-solution.vercel.app/" />
+
+    <!-- Apple Mobile Web App Meta -->
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="DevCore" />
+
+    <!-- Additional SEO -->
+    <meta name="format-detection" content="telephone=no" />
+    <meta name="language" content="English" />
+
+    <!-- Security Headers -->
+    <meta http-equiv="X-UA-Compatible" content="ie=edge" />
+    <meta http-equiv="Content-Security-Policy" content="upgrade-insecure-requests" />
+
+    <!-- Google Site Verification (Add your own) -->
+    <!-- <meta name="google-site-verification" content="YOUR_VERIFICATION_CODE" /> -->
+
+    <!-- Bing Site Verification (Add your own) -->
+    <!-- <meta name="msvalidate.01" content="YOUR_VERIFICATION_CODE" /> -->
+
+    <!-- Title - Will be updated by react-helmet-async -->
+    <title>Web Development, Mobile Apps & AI Solutions | DevCore Tech Solutions</title>
   </head>
   <body>
+    <!-- Main React App -->
     <div id="root"></div>
+
+    <!-- React App Script -->
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

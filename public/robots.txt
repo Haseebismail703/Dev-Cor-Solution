@@ -1,0 +1,49 @@
+# DevCore Tech Solutions - robots.txt
+# Version 1.0
+# Last Updated: 2026-07-02
+
+# Allow all bots
+User-agent: *
+Allow: /
+Allow: /index.html
+Allow: /src/
+
+# Disallow unnecessary files
+Disallow: /node_modules/
+Disallow: /.git/
+Disallow: /*.env
+Disallow: /*.env.local
+Disallow: /.vercel/
+Disallow: /dist/
+Disallow: /build/
+
+# Specific bot rules
+User-agent: Googlebot
+Allow: /
+Crawl-delay: 1
+Request-rate: 1/1s
+
+User-agent: Bingbot
+Allow: /
+Crawl-delay: 1
+
+User-agent: Slurp
+Allow: /
+
+# Prevent email harvesters
+User-agent: *
+Disallow: /*?*
+Allow: /*?utm_*
+
+# Sitemap location (critical for Google)
+Sitemap: https://dev-cor-solution.vercel.app/sitemap.xml
+
+# Tell bots how to behave
+User-agent: AhrefsBot
+Disallow: /
+
+User-agent: SemrushBot
+Disallow: /
+
+User-agent: DotBot
+Disallow: /
