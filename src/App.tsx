@@ -79,6 +79,7 @@ export default function App() {
 
   return (
     <div style={{ fontFamily: "'Inter','Segoe UI',system-ui,sans-serif", background: "#060b14", color: "#e2e8f0", overflowX: "hidden", minHeight: "100vh" }}>
+      {/* Global styles and animations */}
       <style>{`
         @keyframes fadeUp{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
         @keyframes ticker{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
@@ -113,15 +114,31 @@ export default function App() {
         @media(max-width:600px){.srv-grid{grid-template-columns:1fr!important}.services-grid{grid-template-columns:1fr!important}.prj-grid{grid-template-columns:1fr!important}.step-grid{grid-template-columns:1fr!important}.ind-grid{grid-template-columns:repeat(2,1fr)!important}}
       `}</style>
 
+      {/* Header with navigation menu and logo */}
       <NavBar isMobile={isMobile} menuOpen={menuOpen} setMenuOpen={setMenuOpen} scrollTo={scrollTo} />
+
+      {/* Main banner with big title, description and call-to-action button */}
       <HeroSection scrollTo={scrollTo} isMobile={isMobile} />
+
+      {/* Scrolling text showing company keywords */}
       <Ticker />
+
+      {/* Grid showing all services offered by company */}
       <ServicesSection isMobile={isMobile} onServiceClick={(i: number) => setActiveService(i)} />
+
+      {/* Portfolio section showing completed projects with details */}
       <ProjectsSection isMobile={isMobile} setHoveredProject={setHoveredProject} />
+
+      {/* Step-by-step process of how company works with clients */}
       <ProcessSection isMobile={isMobile} activeStep={activeStep} setActiveStep={setActiveStep} />
+
+      {/* Technologies and tools used by company */}
       <TechStackSection isMobile={isMobile} techTabs={techTabs} setTechTabs={setTechTabs} />
+
+      {/* Industries and business types we serve */}
       <IndustriesSection isMobile={isMobile} />
 
+      {/* Frequently Asked Questions - Expandable Q&A section */}
       <section style={{ padding: "100px 24px", background: "#0a1120" }}>
         <div style={{ maxWidth: 1250, margin: "0 auto" }}>
           <div style={{ textAlign: "center", marginBottom: 60 }}>
@@ -145,6 +162,7 @@ export default function App() {
         </div>
       </section>
 
+      {/* Contact section with form and company contact details */}
       <section id="contact" style={{ padding: "100px 24px", background: "#060b14" }}>
         <div style={{ maxWidth: 1200, margin: "0 auto", display: "grid", gridTemplateColumns: isMobile ? "1fr" : "1fr 1fr", gap: 60, alignItems: "start" }}>
           <div>
@@ -211,6 +229,7 @@ export default function App() {
         </div>
       </section>
 
+      {/* Popup modal showing full project details when clicked */}
       {hoveredProject !== null && (() => {
         const project = PROJECTS[hoveredProject];
         return (
@@ -308,6 +327,7 @@ export default function App() {
         );
       })()}
 
+      {/* Popup modal showing service details when clicked */}
       {activeService !== null && (
         <ServiceDetailModal
           service={SERVICES[activeService]}
@@ -317,6 +337,7 @@ export default function App() {
         />
       )}
 
+      {/* Footer with company info, links, and copyright */}
       <footer style={{ background: "#040810", borderTop: "1px solid rgba(255,255,255,.06)", padding: "48px 24px 28px" }}>
         <div style={{ maxWidth: 1200, margin: "0 auto" }}>
           <div style={{ display: "grid", gridTemplateColumns: isMobile ? "1fr" : "2fr 1fr 1fr 1fr", gap: 40, marginBottom: 40 }}>
@@ -360,6 +381,7 @@ export default function App() {
         </div>
       </footer>
 
+      {/* Blue button to scroll back to top - appears when user scrolls down */}
       {showScrollTop && (
         <button
           onClick={scrollToTop}
@@ -374,6 +396,7 @@ export default function App() {
         </button>
       )}
 
+      {/* Green WhatsApp button to contact via WhatsApp - always visible */}
       <button
         onClick={() => window.open("https://wa.me/923164593747", "_blank")}
         style={{ position: "fixed", bottom: 28, right: 28, zIndex: 999, width: 56, height: 56, borderRadius: "50%", background: "#25D366", display: "flex", alignItems: "center", justifyContent: "center", boxShadow: "0 4px 20px rgba(37,211,102,.5)", border: "none", cursor: "pointer", transition: "transform .2s" }}
