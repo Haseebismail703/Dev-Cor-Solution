@@ -21,6 +21,7 @@ export default function App() {
   const [form, setForm] = useState({ name: "", phone: "", budget: "", message: "" });
   const [formStatus, setFormStatus] = useState("idle");
   const [isMobile, setIsMobile] = useState(false);
+  const [showScrollTop, setShowScrollTop] = useState(false);
 
   useEffect(() => {
     const onResize = () => setIsMobile(window.innerWidth < 768);
@@ -28,6 +29,18 @@ export default function App() {
     window.addEventListener("resize", onResize);
     return () => window.removeEventListener("resize", onResize);
   }, []);
+
+  useEffect(() => {
+    const handleScroll = () => {
+      setShowScrollTop(window.scrollY > 300);
+    };
+    window.addEventListener("scroll", handleScroll);
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
+
+  const scrollToTop = () => {
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  };
 
   const scrollTo = (id: string) => {
     document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
@@ -110,7 +123,7 @@ export default function App() {
       <IndustriesSection isMobile={isMobile} />
 
       <section style={{ padding: "100px 24px", background: "#0a1120" }}>
-        <div style={{ maxWidth: 800, margin: "0 auto" }}>
+        <div style={{ maxWidth: 1250, margin: "0 auto" }}>
           <div style={{ textAlign: "center", marginBottom: 60 }}>
             <div style={{ fontSize: 11, color: "#38bdf8", fontWeight: 800, letterSpacing: "3px", textTransform: "uppercase", marginBottom: 12 }}>FAQ</div>
             <h2 style={{ fontSize: isMobile ? 28 : 42, fontWeight: 900, color: "#fff" }}>Frequently Asked Questions</h2>
@@ -312,7 +325,7 @@ export default function App() {
                 <LogoSVG size={34} />
                 <div>
                   <div style={{ fontWeight: 800, fontSize: 15, color: "#fff" }}><span>Dev</span><span style={{ color: "#38bdf8" }}>Core</span></div>
-                  <div style={{ fontSize: 9, color: "rgba(255,255,255,.3)", letterSpacing: "2px", fontWeight: 600 }}>TECH SOLUTIONS</div>
+                  <div style={{ fontSize: 9, color: "rgba(255,255,255,.3)", letterSpacing: "2px", fontWeight: 600 }}>SOLUTION</div>
                 </div>
               </div>
               <p style={{ color: "rgba(255,255,255,.35)", fontSize: 13, lineHeight: 1.8, maxWidth: 260 }}>A digital solutions company delivering innovative web & mobile products that create real business value.</p>
@@ -333,7 +346,7 @@ export default function App() {
             ))}
           </div>
           <div style={{ borderTop: "1px solid rgba(255,255,255,.06)", paddingTop: 24, display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: 12 }}>
-            <div style={{ fontSize: 12, color: "rgba(255,255,255,.3)" }}>� 2025 DevCore Tech Solutions. All rights reserved.</div>
+            <div style={{ fontSize: 12, color: "rgba(255,255,255,.3)" }}>� 2025 DevCore SOLUTIONS. All rights reserved.</div>
             <div style={{ display: "flex", gap: 8 }}>
               {[
                 "Web Dev",
@@ -346,6 +359,20 @@ export default function App() {
           </div>
         </div>
       </footer>
+
+      {showScrollTop && (
+        <button
+          onClick={scrollToTop}
+          style={{ position: "fixed", bottom: 100, right: 28, zIndex: 999, width: 56, height: 56, borderRadius: "50%", background: "#2563eb", display: "flex", alignItems: "center", justifyContent: "center", boxShadow: "0 4px 20px rgba(37,99,235,.5)", border: "none", cursor: "pointer", transition: "all .3s", opacity: showScrollTop ? 1 : 0, pointerEvents: showScrollTop ? "auto" : "none" }}
+          onMouseEnter={e => e.currentTarget.style.transform = "scale(1.12)"}
+          onMouseLeave={e => e.currentTarget.style.transform = "scale(1)"}
+          title="Scroll to top"
+        >
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="white" strokeWidth="2">
+            <polyline points="18 15 12 9 6 15"></polyline>
+          </svg>
+        </button>
+      )}
 
       <button
         onClick={() => window.open("https://wa.me/923164593747", "_blank")}

@@ -19,7 +19,7 @@ export function NavBar({ isMobile, menuOpen, setMenuOpen, scrollTo }: NavBarProp
             <div style={{ fontWeight: 800, fontSize: 17, lineHeight: 1.1, letterSpacing: "-0.3px" }}>
               <span style={{ color: "#fff" }}>Dev</span><span style={{ color: "#38bdf8" }}>Core</span>
             </div>
-            <div style={{ fontSize: 8.5, color: "rgba(255,255,255,.35)", fontWeight: 700, letterSpacing: "2.5px", textTransform: "uppercase" }}>TECH SOLUTIONS</div>
+            <div style={{ fontSize: 8.5, color: "rgba(255,255,255,.35)", fontWeight: 700, letterSpacing: "2.5px", textTransform: "uppercase" }}>SOLUTION</div>
           </div>
         </div>
 
