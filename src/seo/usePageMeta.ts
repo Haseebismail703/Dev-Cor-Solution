@@ -5,15 +5,11 @@
  */
 
 import { useEffect } from "react";
-import { useHelmet } from "react-helmet-async";
 import type { PageMetadata } from "./metadata";
 import { generateMetaTags, generateLinks } from "./metadata";
 
 export const usePageMeta = (metadata: PageMetadata) => {
-  const helmet = useHelmet();
-
   useEffect(() => {
-    if (!helmet) return;
 
     // Update document title
     document.title = metadata.title;
@@ -98,7 +94,7 @@ export const usePageMeta = (metadata: PageMetadata) => {
     return () => {
       // Cleanup if needed
     };
-  }, [metadata, helmet]);
+  }, [metadata]);
 };
 
 /**
