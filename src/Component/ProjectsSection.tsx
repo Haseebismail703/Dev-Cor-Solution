@@ -64,7 +64,7 @@ export function ProjectsSection({ isMobile, setHoveredProject }: ProjectsSection
 
   return (
     <section id="projects" style={{ padding: isMobile ? "80px 20px" : "100px 24px", background: "#0a1120" }}>
-      <div style={{ maxWidth: 1200, margin: "0 auto" }}>
+      <div style={{ maxWidth: 1680, margin: "0 auto" }}>
         <div style={{
           display: "flex",
           justifyContent: "space-between",
@@ -74,13 +74,13 @@ export function ProjectsSection({ isMobile, setHoveredProject }: ProjectsSection
           gap: isMobile ? 20 : 0,
         }}>
           <div>
-            <h2 style={{ fontSize: isMobile ? 32 : 48, fontWeight: 900, lineHeight: 1.1 }}>
+            <h2 style={{ fontSize: isMobile ? 32 : window.innerWidth > 1400 ? 56 : 48, fontWeight: 900, lineHeight: 1.1 }}>
               <span style={{ color: "#fff" }}>Our </span>
               <span style={{ color: "#2563eb" }}>Success Stories</span>
             </h2>
             <p style={{
               color: "rgba(255,255,255,.5)",
-              fontSize: isMobile ? 14 : 15,
+              fontSize: isMobile ? 14 : window.innerWidth > 1400 ? 17 : 15,
               marginTop: 16,
               maxWidth: 560,
               lineHeight: 1.7,

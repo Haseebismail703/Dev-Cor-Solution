@@ -45,15 +45,15 @@ export function ProcessSection({ isMobile }: ProcessSectionProps) {
 
   return (
     <section id="process" style={{ padding: isMobile ? "80px 20px" : "100px 24px", background: "#060b14" }}>
-      <div ref={sectionRef} style={{ maxWidth: 1100, margin: "0 auto" }}>
+      <div ref={sectionRef} style={{ maxWidth: 1680, margin: "0 auto" }}>
         <div style={{ textAlign: "center", marginBottom: isMobile ? 48 : 70 }}>
-          <h2 style={{ fontSize: isMobile ? 28 : 44, fontWeight: 900, lineHeight: 1.15 }}>
+          <h2 style={{ fontSize: isMobile ? 28 : window.innerWidth > 1400 ? 52 : 44, fontWeight: 900, lineHeight: 1.15 }}>
             <span style={{ color: "#fff" }}>Our Development </span>
             <span style={{ color: "#2563eb" }}>Process</span>
           </h2>
           <p style={{
             color: "rgba(255,255,255,.5)",
-            fontSize: 15,
+            fontSize: isMobile ? 14 : window.innerWidth > 1400 ? 17 : 15,
             maxWidth: 620,
             margin: "16px auto 0",
             lineHeight: 1.7,

@@ -78,7 +78,7 @@ export default function App() {
   };
 
   return (
-    <div style={{ fontFamily: "'Inter','Segoe UI',system-ui,sans-serif", background: "#060b14", color: "#e2e8f0", overflowX: "hidden", minHeight: "100vh" }}>
+    <div style={{ fontFamily: "'Inter', sans-serif", background: "#060b14", color: "#e2e8f0", overflowX: "hidden", minHeight: "100vh" }}>
       {/* Global styles and animations */}
       <style>{`
         @keyframes fadeUp{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
@@ -140,10 +140,10 @@ export default function App() {
 
       {/* Frequently Asked Questions - Expandable Q&A section */}
       <section style={{ padding: "100px 24px", background: "#0a1120" }}>
-        <div style={{ maxWidth: 1250, margin: "0 auto" }}>
+        <div style={{ maxWidth: 1680, margin: "0 auto" }}>
           <div style={{ textAlign: "center", marginBottom: 60 }}>
             <div style={{ fontSize: 11, color: "#38bdf8", fontWeight: 800, letterSpacing: "3px", textTransform: "uppercase", marginBottom: 12 }}>FAQ</div>
-            <h2 style={{ fontSize: isMobile ? 28 : 42, fontWeight: 900, color: "#fff" }}>Frequently Asked Questions</h2>
+            <h2 style={{ fontSize: isMobile ? 28 : window.innerWidth > 1400 ? 50 : 42, fontWeight: 900, color: "#fff" }}>Frequently Asked Questions</h2>
           </div>
           {FAQS.map((faq, index) => (
             <div key={index} style={{ border: "1px solid rgba(255,255,255,.07)", borderRadius: 12, marginBottom: 12, overflow: "hidden" }}>
@@ -164,11 +164,11 @@ export default function App() {
 
       {/* Contact section with form and company contact details */}
       <section id="contact" style={{ padding: "100px 24px", background: "#060b14" }}>
-        <div style={{ maxWidth: 1200, margin: "0 auto", display: "grid", gridTemplateColumns: isMobile ? "1fr" : "1fr 1fr", gap: 60, alignItems: "start" }}>
+        <div style={{ maxWidth: 1680, margin: "0 auto", display: "grid", gridTemplateColumns: isMobile ? "1fr" : "1fr 1fr", gap: 60, alignItems: "start" }}>
           <div>
             <div style={{ fontSize: 11, color: "#38bdf8", fontWeight: 800, letterSpacing: "3px", textTransform: "uppercase", marginBottom: 16 }}>GET IN TOUCH</div>
-            <h2 style={{ fontSize: isMobile ? 28 : 40, fontWeight: 900, color: "#fff", marginBottom: 20, lineHeight: 1.2 }}>Innovate. Transform. Thrive.</h2>
-            <p style={{ color: "rgba(255,255,255,.5)", fontSize: 15, lineHeight: 1.8, marginBottom: 36 }}>We help businesses innovate with smart digital solutions that transform operations and enhance customer engagement. Partner with us to optimize processes, scale efficiently, and stay ahead in the digital era.</p>
+            <h2 style={{ fontSize: isMobile ? 28 : window.innerWidth > 1400 ? 48 : 40, fontWeight: 900, color: "#fff", marginBottom: 20, lineHeight: 1.2 }}>Innovate. Transform. Thrive.</h2>
+            <p style={{ color: "rgba(255,255,255,.5)", fontSize: isMobile ? 14 : window.innerWidth > 1400 ? 17 : 15, lineHeight: 1.8, marginBottom: 36 }}>We help businesses innovate with smart digital solutions that transform operations and enhance customer engagement. Partner with us to optimize processes, scale efficiently, and stay ahead in the digital era.</p>
             <div style={{ display: "flex", flexDirection: "column", gap: 16 }}>
               {[
                 { label: "Email", val: "devcorsolution@gmail.com", href: "mailto:devcorsolution@gmail.com" },
@@ -339,7 +339,7 @@ export default function App() {
 
       {/* Footer with company info, links, and copyright */}
       <footer style={{ background: "#040810", borderTop: "1px solid rgba(255,255,255,.06)", padding: "48px 24px 28px" }}>
-        <div style={{ maxWidth: 1200, margin: "0 auto" }}>
+        <div style={{ maxWidth: 1680, margin: "0 auto" }}>
           <div style={{ display: "grid", gridTemplateColumns: isMobile ? "1fr" : "2fr 1fr 1fr 1fr", gap: 40, marginBottom: 40 }}>
             <div>
               <div style={{ display: "flex", alignItems: "center", gap: 10, marginBottom: 16 }}>

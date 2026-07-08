@@ -8,7 +8,7 @@ type ServicesSectionProps = {
 export function ServicesSection({ isMobile, onServiceClick }: ServicesSectionProps) {
   return (
     <section id="services" style={{ padding: isMobile ? "60px 16px" : "100px 40px", background: "#fff" }}>
-      <div style={{ maxWidth: 1440, margin: "0 auto" }}>
+      <div style={{ maxWidth: 1680, margin: "0 auto" }}>
         <div style={{
           display: "flex",
           justifyContent: "space-between",
@@ -17,10 +17,10 @@ export function ServicesSection({ isMobile, onServiceClick }: ServicesSectionPro
           marginBottom: isMobile ? 36 : 50,
           gap: 20,
         }}>
-          <h2 style={{ fontSize: isMobile ? 32 : 48, fontWeight: 900, color: "#0a0a0a", lineHeight: 1.1 }}>
+          <h2 style={{ fontSize: isMobile ? 32 : window.innerWidth > 1400 ? 56 : 48, fontWeight: 900, color: "#0a0a0a", lineHeight: 1.1 }}>
             Services <span style={{ color: "#2563eb" }}>We Offer</span>
           </h2>
-          <p style={{ color: "#444", fontSize: 16, maxWidth: 420, lineHeight: 1.8, margin: 0, fontWeight: 400, letterSpacing: "0.2px" }}>
+          <p style={{ color: "#444", fontSize: isMobile ? 14 : window.innerWidth > 1400 ? 18 : 16, maxWidth: 420, lineHeight: 1.8, margin: 0, fontWeight: 400, letterSpacing: "0.2px" }}>
             As a leading digital transformation company, we design innovative solutions that drive growth and efficiency across multiple industries.
           </p>
         </div>

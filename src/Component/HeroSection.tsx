@@ -51,20 +51,20 @@ export function HeroSection({ scrollTo, isMobile }: HeroSectionProps) {
       <div style={{ position: "absolute", inset: 0, background: "linear-gradient(rgba(0,0,0,0.65), rgba(0,0,0,0.65))", zIndex: 1 }} />
       <div style={{ position: "absolute", top: "10%", left: "50%", transform: "translateX(-50%)", width: "80vw", height: "60vh", background: "radial-gradient(ellipse,rgba(37,99,235,.15) 0%,transparent 65%)", pointerEvents: "none", zIndex: 2 }} />
       <div style={{ position: "absolute", inset: 0, backgroundImage: "radial-gradient(rgba(255,255,255,.03) 1px,transparent 1px)", backgroundSize: "44px 44px", pointerEvents: "none", zIndex: 2 }} />
-      <div style={{ maxWidth: 1200, margin: "0 auto", width: "100%", textAlign: "center", animation: "fadeUp .8s ease both", position: "relative", zIndex: 3 }}>
+      <div style={{ maxWidth: 1680, margin: "0 auto", width: "100%", textAlign: "center", animation: "fadeUp .8s ease both", position: "relative", zIndex: 3 }}>
         <div style={{ display: "inline-flex", alignItems: "center", gap: 8, background: "rgba(37,99,235,.1)", border: "1px solid rgba(37,99,235,.25)", borderRadius: 24, padding: "7px 18px", marginBottom: 28 }}>
           <div style={{ width: 7, height: 7, borderRadius: "50%", background: "#22c55e", animation: "pulse 2s infinite" }} />
           <span style={{ fontSize: 12, color: "#86efac", fontWeight: 600 }}>
             Currently Accepting New Projects
           </span>
         </div>
-        <h1 style={{ fontSize: isMobile ? 32 : 60, fontWeight: 900, lineHeight: 1.1, marginBottom: 20, letterSpacing: "-1px", color: "#fff" }}>
+        <h1 style={{ fontSize: isMobile ? 32 : window.innerWidth > 1400 ? 72 : 60, fontWeight: 900, lineHeight: 1.1, marginBottom: 20, letterSpacing: "-1px", color: "#fff" }}>
           Digital Transformation<br />
           <span style={{ background: "linear-gradient(135deg,#3b82f6,#38bdf8,#6366f1)", WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent" }}>
             Company
           </span>
         </h1>
-        <p style={{ fontSize: isMobile ? 15 : 18, color: "rgba(255,255,255,.65)", maxWidth: 600, margin: "0 auto 40px", lineHeight: 1.8 }}>
+        <p style={{ fontSize: isMobile ? 15 : window.innerWidth > 1400 ? 20 : 18, color: "rgba(255,255,255,.65)", maxWidth: 600, margin: "0 auto 40px", lineHeight: 1.8 }}>
           DevCore delivers end-to-end digital solutions customized to your business objectives. Our scalable apps are built on the latest technologies to drive innovation and accelerate growth.
         </p>
         <div style={{ display: "flex", gap: 14, justifyContent: "center", flexWrap: "wrap", marginBottom: 70 }}>
