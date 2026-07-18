@@ -2,20 +2,20 @@ import { useState, useEffect } from "react";
 import { NavBar } from "./Component/NavBar";
 import { HeroSection } from "./Component/HeroSection";
 import { Ticker } from "./Component/Ticker";
-// import { ServicesSection } from "./Component/ServicesSection";
+import { ServicesSection } from "./Component/ServicesSection";
 import { ServiceDetailModal } from "./Component/ServiceDetailModal";
-// import { ProjectsSection } from "./Component/ProjectsSection";
-// import { ProcessSection } from "./Component/ProcessSection";
-// import { TechStackSection } from "./Component/TechStackSection";
-// import { IndustriesSection } from "./Component/IndustriesSection";
+import { ProjectsSection } from "./Component/ProjectsSection";
+import { ProcessSection } from "./Component/ProcessSection";
+import { TechStackSection } from "./Component/TechStackSection";
+import { IndustriesSection } from "./Component/IndustriesSection";
 import { LogoSVG } from "./Component/LogoSVG";
 import { PROJECTS, FAQS, SERVICES } from "./data";
 
 export default function App() {
   const [menuOpen, setMenuOpen] = useState(false);
-  // const [activeStep, setActiveStep] = useState(0);
+  const [activeStep, setActiveStep] = useState(0);
   const [activeFaq, setActiveFaq] = useState<number | null>(null);
-  // const [techTabs, setTechTabs] = useState([0, 0, 0, 0, 0, 0]);
+  const [techTabs, setTechTabs] = useState([0, 0, 0, 0, 0, 0]);
   const [hoveredProject, setHoveredProject] = useState<number | null>(null);
   const [activeService, setActiveService] = useState<number | null>(null);
   const [form, setForm] = useState({ name: "", phone: "", budget: "", message: "" });
@@ -124,19 +124,19 @@ export default function App() {
       <Ticker />
 
       {/* Grid showing all services offered by company */}
-      {/* <ServicesSection isMobile={isMobile} onServiceClick={(i: number) => setActiveService(i)} /> */}
+      <ServicesSection isMobile={isMobile} onServiceClick={(i: number) => setActiveService(i)} />
 
       {/* Portfolio section showing completed projects with details */}
-      {/* <ProjectsSection isMobile={isMobile} setHoveredProject={setHoveredProject} /> */}
+      <ProjectsSection isMobile={isMobile} setHoveredProject={setHoveredProject} />
 
       {/* Step-by-step process of how company works with clients */}
-      {/* <ProcessSection isMobile={isMobile} activeStep={activeStep} setActiveStep={setActiveStep} /> */}
+      <ProcessSection isMobile={isMobile} activeStep={activeStep} setActiveStep={setActiveStep} /> 
 
       {/* Technologies and tools used by company */}
-      {/* <TechStackSection isMobile={isMobile} techTabs={techTabs} setTechTabs={setTechTabs} /> */}
+      <TechStackSection isMobile={isMobile} techTabs={techTabs} setTechTabs={setTechTabs} />
 
       {/* Industries and business types we serve */}
-      {/* <IndustriesSection isMobile={isMobile} /> */}
+      <IndustriesSection isMobile={isMobile} /> 
 
       {/* Frequently Asked Questions - Expandable Q&A section */}
       <section style={{ padding: "100px 24px", background: "#0a1120" }}>
